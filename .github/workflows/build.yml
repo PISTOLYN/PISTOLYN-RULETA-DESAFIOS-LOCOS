@@ -1,5 +1,10 @@
 name: Build Ruleta Desafios Locos
 
+# Evita acumular compilaciones: conserva solo la ejecución más reciente.
+concurrency:
+  group: ruleta-desafios-locos-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches: [ main, master ]
@@ -26,18 +31,18 @@ jobs:
       - name: Crear instalador
         shell: pwsh
         run: |
-          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" instalador.iss
-          if (!(Test-Path "salida\Instalar-RuletaDesafiosLocos.exe")) { throw "No se generó el instalador." }
+          & "C:\\Program Files (x86)\\Inno Setup 6\\ISCC.exe" instalador.iss
+          if (!(Test-Path "salida\\Instalar-RuletaDesafiosLocos.exe")) { throw "No se generó el instalador." }
 
       - name: Preparar paquete portable
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path paquete | Out-Null
-          Copy-Item salida\x86 paquete\x86 -Recurse
-          Copy-Item salida\x64 paquete\x64 -Recurse
-          Copy-Item salida\Instalar-RuletaDesafiosLocos.exe paquete\
-          Copy-Item README.md paquete\
-          Compress-Archive -Path paquete\* -DestinationPath RuletaDesafiosLocos.zip -Force
+          Copy-Item salida\\x86 paquete\\x86 -Recurse
+          Copy-Item salida\\x64 paquete\\x64 -Recurse
+          Copy-Item salida\\Instalar-RuletaDesafiosLocos.exe paquete\\
+          Copy-Item README.md paquete\\
+          Compress-Archive -Path paquete\\* -DestinationPath RuletaDesafiosLocos.zip -Force
 
       - name: Publicar instalador y versiones portables
         uses: actions/upload-artifact@v4
