@@ -12,7 +12,7 @@ if not exist salida\x64 mkdir salida\x64
 for %%P in (x86 x64) do (
   echo.
   echo Compilando version %%P...
-  "%CSC%" /nologo /codepage:65001 /target:winexe /optimize+ /platform:%%P /out:salida\%%P\RuletaDesafiosLocos.exe /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Speech.dll /r:PresentationCore.dll /r:WindowsBase.dll src\Program.cs
+  "%CSC%" /nologo /codepage:65001 /target:winexe /optimize+ /platform:%%P /lib:"%WINDIR%\Microsoft.NET\Framework\v4.0.30319\WPF" /out:salida\%%P\RuletaDesafiosLocos.exe /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Speech.dll /r:PresentationCore.dll /r:WindowsBase.dll src\Program.cs
   if errorlevel 1 goto error
 )
 echo.
