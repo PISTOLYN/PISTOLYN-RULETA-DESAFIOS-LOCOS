@@ -1,0 +1,50 @@
+name: Build Ruleta Desafios Locos
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Compilar versiones x86 y x64
+        shell: cmd
+        run: compilar.bat
+
+      - name: Instalar Inno Setup
+        shell: pwsh
+        run: choco install innosetup --yes --no-progress
+
+      - name: Crear instalador
+        shell: pwsh
+        run: |
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" instalador.iss
+          if (!(Test-Path "salida\Instalar-RuletaDesafiosLocos.exe")) { throw "No se generó el instalador." }
+
+      - name: Preparar paquete portable
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path paquete | Out-Null
+          Copy-Item salida\x86 paquete\x86 -Recurse
+          Copy-Item salida\x64 paquete\x64 -Recurse
+          Copy-Item salida\Instalar-RuletaDesafiosLocos.exe paquete\
+          Copy-Item README.md paquete\
+          Compress-Archive -Path paquete\* -DestinationPath RuletaDesafiosLocos.zip -Force
+
+      - name: Publicar instalador y versiones portables
+        uses: actions/upload-artifact@v4
+        with:
+          name: RuletaDesafiosLocos
+          path: |
+            salida/Instalar-RuletaDesafiosLocos.exe
+            RuletaDesafiosLocos.zip
+          if-no-files-found: error
+          retention-days: 30
