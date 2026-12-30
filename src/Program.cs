@@ -353,8 +353,8 @@ namespace RuletaDesafiosLocos
             synthesizer = speech;
             Text = "Ajustes | Desafíos Locos";
             StartPosition = FormStartPosition.CenterParent;
-            Size = new Size(760, 700);
-            MinimumSize = new Size(650, 600);
+            Size = new Size(760, 740);
+            MinimumSize = new Size(650, 640);
             BackColor = Color.FromArgb(24,31,58);
             ForeColor = Color.White;
             Font = new Font("Segoe UI", 10);
@@ -411,10 +411,10 @@ namespace RuletaDesafiosLocos
             winVol = new TrackBar { Left=x, Top=557, Width=250, Minimum=0, Maximum=100, Value=(int)(Result.WinVolume*100) };
             Controls.Add(winVol);
 
-            var save = new Button { Text="GUARDAR", Left=470, Top=590, Width=150, Height=42, BackColor=Color.FromArgb(255,190,35), ForeColor=Color.FromArgb(25,30,50), Font=new Font("Segoe UI",11,FontStyle.Bold) };
+            var save = new Button { Text="GUARDAR", Left=470, Top=650, Width=150, Height=42, BackColor=Color.FromArgb(255,190,35), ForeColor=Color.FromArgb(25,30,50), Font=new Font("Segoe UI",11,FontStyle.Bold) };
             save.Click += (s,e) => SaveAndClose();
             Controls.Add(save);
-            var cancel = new Button { Text="CANCELAR", Left=630, Top=590, Width=95, Height=42 };
+            var cancel = new Button { Text="CANCELAR", Left=630, Top=650, Width=95, Height=42 };
             cancel.Click += (s,e) => { DialogResult=DialogResult.Cancel; Close(); };
             Controls.Add(cancel);
 
