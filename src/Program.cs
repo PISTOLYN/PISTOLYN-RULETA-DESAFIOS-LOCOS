@@ -16,16 +16,18 @@ namespace RuletaDesafiosLocos
     [Serializable]
     public class AppSettings
     {
-        public List<string> Punishments { get; set; } = Defaults();
-        public string SpinKey { get; set; } = "Space";
-        public bool VoiceEnabled { get; set; } = true;
-        public string VoiceName { get; set; } = "";
-        public int VoiceRate { get; set; } = 0;
-        public string SpinSound { get; set; } = "";
-        public string WinSound { get; set; } = "";
-        public double SpinVolume { get; set; } = 0.65;
-        public double WinVolume { get; set; } = 0.85;
-        public bool ShowInstructions { get; set; } = true;
+        public List<string> Punishments { get; set; }
+        public string SpinKey { get; set; }
+        public bool VoiceEnabled { get; set; }
+        public string VoiceName { get; set; }
+        public int VoiceRate { get; set; }
+        public string SpinSound { get; set; }
+        public string WinSound { get; set; }
+        public double SpinVolume { get; set; }
+        public double WinVolume { get; set; }
+        public bool ShowInstructions { get; set; }
+
+        public AppSettings() { Punishments = Defaults(); SpinKey = "Space"; VoiceEnabled = true; SpinVolume = 0.65; WinVolume = 0.85; }
 
         public static List<string> Defaults()
         {
