@@ -22,7 +22,7 @@ jobs:
 
       - name: Compilar versiones x86 y x64
         shell: cmd
-        run: compilar.bat
+        run: compilar.bat CI
 
       - name: Instalar Inno Setup
         shell: pwsh
