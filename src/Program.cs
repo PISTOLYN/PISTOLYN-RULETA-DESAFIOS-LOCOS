@@ -105,7 +105,23 @@ namespace RuletaDesafiosLocos
             animationTimer.Tick += Animate;
             KeyDown += HandleKeys;
             FormClosing += (s,e) => { try { if (speech != null) speech.Dispose(); } catch {} };
-            try { speech = new SpeechSynthesizer(); speech.Volume = 100; } catch { speech = null; }
+            try
+            {
+                speech = new SpeechSynthesizer();
+                speech.Volume = 100;
+                if (String.IsNullOrWhiteSpace(settings.VoiceName))
+                {
+                    foreach (var installed in speech.GetInstalledVoices())
+                    {
+                        if (installed.Enabled && installed.VoiceInfo.Culture.TwoLetterISOLanguageName == "es")
+                        {
+                            settings.VoiceName = installed.VoiceInfo.Name;
+                            break;
+                        }
+                    }
+                }
+            }
+            catch { speech = null; }
             spinPlayer = new System.Windows.Media.MediaPlayer();
             winPlayer = new System.Windows.Media.MediaPlayer();
         }
