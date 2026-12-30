@@ -1,23 +1,43 @@
 # Ruleta de Castigos - Desafíos Locos
 
-## Obtener el instalador en GitHub
-1. Extrae el ZIP y sube su CONTENIDO (incluida la carpeta `.github`) al repositorio: Add file > Upload files > Commit.
-2. Abre la pestaña **Actions** y espera la marca verde.
-3. Entra a esa ejecución y descarga **RuletaDesafiosLocos** (en Artifacts).
-4. Ejecuta `Instalar-RuletaDesafiosLocos.exe`.
+Aplicación de escritorio para Windows 10 y Windows 11, desarrollada en C# con .NET Framework y sin conexión a internet durante su uso.
 
-## O compilar en tu PC
-Doble clic en `compilar.bat`. El EXE queda en `salida\x64` (o `salida\x86` para 32 bits).
+## Descargar
+1. Abre la pestaña **Actions** del repositorio.
+2. Entra a la ejecución más reciente del flujo **Build Ruleta Desafios Locos**.
+3. En **Artifacts**, descarga **RuletaDesafiosLocos**.
+4. Extrae el ZIP. Ejecuta **Instalar-RuletaDesafiosLocos.exe** para instalar, o usa directamente la versión portable de la carpeta **x86** o **x64**.
 
-Requiere .NET Framework 4.x (incluido en Windows 10 y 11 actuales). No usa internet al funcionar.
+El instalador selecciona automáticamente la versión adecuada para Windows de 32 o 64 bits. También se incluye el paquete ZIP portable.
 
-## Uso
-Espacio: girar (editable). M: menú. F11: pantalla completa.
+## Controles
+- **Espacio**: girar (tecla configurable desde Ajustes).
+- **M**: abrir el menú de ajustes.
+- **F11**: activar o salir de pantalla completa.
 
-## Lista de pruebas (hacer en Windows 10 y 11)
-- [ ] Instala y abre
-- [ ] Gira, se detiene y el texto coincide con la flecha
-- [ ] Voz en español
-- [ ] Sonidos, volúmenes y cambio de archivo
-- [ ] M abre el menú; la tecla personalizada gira
-- [ ] Los cambios siguen tras cerrar y abrir
+## Funciones
+- 50 castigos familiares precargados.
+- Agregar, editar, borrar castigos (uno por línea).
+- Voz local de Windows: activar/desactivar, seleccionar una voz instalada y ajustar velocidad.
+- Sonido durante el giro y al terminar; permite seleccionar archivos y ajustar volumen.
+- Guarda los cambios en el perfil local de Windows.
+- La ruleta funciona sin internet una vez instalada.
+
+## Compilar manualmente
+En una computadora Windows con .NET Framework 4.x, ejecuta compilar.bat. Los ejecutables se generan en salida\\x86 y salida\\x64. Para generar el instalador manualmente, instala Inno Setup 6 y abre instalador.iss.
+
+## Compatibilidad y pruebas
+La compilación automatizada usa Windows Server 2022 y genera ejecutables x86/x64 más el instalador. Esto confirma la compilación en el entorno de GitHub Actions, pero no sustituye la prueba manual en equipos físicos con Windows 10 y Windows 11.
+
+Lista de verificación recomendada:
+- [ ] Instalar y abrir en Windows 10 de 32 bits.
+- [ ] Instalar y abrir en Windows 10 de 64 bits.
+- [ ] Instalar y abrir en Windows 11 de 64 bits.
+- [ ] Girar varias veces y comprobar que el castigo anunciado coincide con el indicador.
+- [ ] Probar voz instalada en español y el control de velocidad.
+- [ ] Probar sonidos WAV/MP3 y sus volúmenes.
+- [ ] Cambiar la tecla de giro y comprobar M y F11.
+- [ ] Cerrar y volver a abrir para confirmar que los ajustes se conservaron.
+
+## Datos y configuración
+Los ajustes se guardan en %LOCALAPPDATA%\\DesafiosLocos\\ruleta.xml.
