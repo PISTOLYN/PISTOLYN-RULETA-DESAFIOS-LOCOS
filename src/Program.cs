@@ -457,7 +457,7 @@ namespace RuletaDesafiosLocos
 
     public class KeyCaptureForm : Form
     {
-        public Keys SelectedKey { get; private set; } = Keys.Space;
+        public Keys SelectedKey { get; private set; }
         public KeyCaptureForm()
         {
             Text="Seleccionar tecla";
@@ -465,6 +465,7 @@ namespace RuletaDesafiosLocos
             FormBorderStyle=FormBorderStyle.FixedDialog;
             MaximizeBox=false; MinimizeBox=false;
             ClientSize=new Size(360,110);
+            SelectedKey = Keys.Space;
             BackColor=Color.FromArgb(24,31,58); ForeColor=Color.White;
             KeyPreview=true;
             Controls.Add(new Label { Text="Presiona la tecla que deseas usar para girar", Dock=DockStyle.Fill, TextAlign=ContentAlignment.MiddleCenter, Font=new Font("Segoe UI",11,FontStyle.Bold) });
