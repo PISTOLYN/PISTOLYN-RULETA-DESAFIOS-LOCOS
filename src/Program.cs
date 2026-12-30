@@ -400,6 +400,34 @@ namespace RuletaDesafiosLocos
 
             voice = new CheckBox { Text="Leer el castigo en voz alta", Left=x, Top=135, Width=260, Checked=Result.VoiceEnabled, ForeColor=Color.White };
             Controls.Add(voice);
+
+            MakeLabel("Voz instalada de Windows", x, 270, 250);
+            voiceSelector = new ComboBox { Left=x, Top=300, Width=250, DropDownStyle=ComboBoxStyle.DropDownList };
+            if (synthesizer != null)
+            {
+                try
+                {
+                    foreach (var installed in synthesizer.GetInstalledVoices())
+                        if (installed.Enabled) voiceSelector.Items.Add(installed.VoiceInfo.Name);
+                }
+                catch { }
+            }
+            if (voiceSelector.Items.Count > 0)
+            {
+                int selected = 0;
+                for (int i = 0; i < voiceSelector.Items.Count; i++)
+                    if (String.Equals(voiceSelector.Items[i].ToString(), Result.VoiceName, StringComparison.OrdinalIgnoreCase))
+                    { selected = i; break; }
+                voiceSelector.SelectedIndex = selected;
+            }
+            else
+            {
+                voiceSelector.Items.Add("No hay voces disponibles");
+                voiceSelector.SelectedIndex = 0;
+                voiceSelector.Enabled = false;
+            }
+            Controls.Add(voiceSelector);
+
             MakeLabel("Velocidad de voz", x, 166);
             rate = new TrackBar { Left=x, Top=192, Width=250, Minimum=-5, Maximum=5, Value=Math.Max(-5,Math.Min(5,Result.VoiceRate)), TickFrequency=1 };
             Controls.Add(rate);
