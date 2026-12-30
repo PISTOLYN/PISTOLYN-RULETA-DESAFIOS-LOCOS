@@ -9,7 +9,6 @@ using System.Runtime.InteropServices;
 using System.Speech.Synthesis;
 using System.Windows.Forms;
 using System.Xml.Serialization;
-using System.Windows.Media;
 
 namespace RuletaDesafiosLocos
 {
@@ -86,7 +85,7 @@ namespace RuletaDesafiosLocos
         private string winner = "";
         private readonly Random random = new Random();
         private SpeechSynthesizer speech;
-        private MediaPlayer spinPlayer, winPlayer;
+        private System.Windows.Media.MediaPlayer spinPlayer, winPlayer;
 
         public MainForm()
         {
@@ -107,8 +106,8 @@ namespace RuletaDesafiosLocos
             KeyDown += HandleKeys;
             FormClosing += (s,e) => { try { if (speech != null) speech.Dispose(); } catch {} };
             try { speech = new SpeechSynthesizer(); speech.Volume = 100; } catch { speech = null; }
-            spinPlayer = new MediaPlayer();
-            winPlayer = new MediaPlayer();
+            spinPlayer = new System.Windows.Media.MediaPlayer();
+            winPlayer = new System.Windows.Media.MediaPlayer();
         }
 
         private void LoadSettings()
@@ -342,6 +341,7 @@ namespace RuletaDesafiosLocos
         private TextBox punishments, spinSound, winSound;
         private CheckBox voice;
         private TrackBar spinVol, winVol, rate;
+        private ComboBox voiceSelector;
         private Label keyLabel;
         private string chosenKey;
         private SpeechSynthesizer synthesizer;
@@ -391,24 +391,24 @@ namespace RuletaDesafiosLocos
             testVoice.Click += (s,e) => { try { if(synthesizer!=null) { synthesizer.Rate=rate.Value; synthesizer.SpeakAsyncCancelAll(); synthesizer.SpeakAsync("Bienvenidos a Desafíos Locos"); } } catch {} };
             Controls.Add(testVoice);
 
-            MakeLabel("Sonido durante el giro", x, 285, 250);
-            spinSound = new TextBox { Left=x, Top=315, Width=205, Text=Result.SpinSound };
+            MakeLabel("Sonido durante el giro", x, 337, 250);
+            spinSound = new TextBox { Left=x, Top=367, Width=205, Text=Result.SpinSound };
             Controls.Add(spinSound);
-            var b1 = new Button { Text="...", Left=x+212, Top=314, Width=42 };
+            var b1 = new Button { Text="...", Left=x+212, Top=366, Width=42 };
             b1.Click += (s,e) => Browse(spinSound);
             Controls.Add(b1);
-            MakeLabel("Volumen del giro", x, 345);
-            spinVol = new TrackBar { Left=x, Top=370, Width=250, Minimum=0, Maximum=100, Value=(int)(Result.SpinVolume*100) };
+            MakeLabel("Volumen del giro", x, 397);
+            spinVol = new TrackBar { Left=x, Top=422, Width=250, Minimum=0, Maximum=100, Value=(int)(Result.SpinVolume*100) };
             Controls.Add(spinVol);
 
-            MakeLabel("Sonido al terminar", x, 420, 250);
-            winSound = new TextBox { Left=x, Top=450, Width=205, Text=Result.WinSound };
+            MakeLabel("Sonido al terminar", x, 472, 250);
+            winSound = new TextBox { Left=x, Top=502, Width=205, Text=Result.WinSound };
             Controls.Add(winSound);
-            var b2 = new Button { Text="...", Left=x+212, Top=449, Width=42 };
+            var b2 = new Button { Text="...", Left=x+212, Top=501, Width=42 };
             b2.Click += (s,e) => Browse(winSound);
             Controls.Add(b2);
-            MakeLabel("Volumen final", x, 480);
-            winVol = new TrackBar { Left=x, Top=505, Width=250, Minimum=0, Maximum=100, Value=(int)(Result.WinVolume*100) };
+            MakeLabel("Volumen final", x, 532);
+            winVol = new TrackBar { Left=x, Top=557, Width=250, Minimum=0, Maximum=100, Value=(int)(Result.WinVolume*100) };
             Controls.Add(winVol);
 
             var save = new Button { Text="GUARDAR", Left=470, Top=590, Width=150, Height=42, BackColor=Color.FromArgb(255,190,35), ForeColor=Color.FromArgb(25,30,50), Font=new Font("Segoe UI",11,FontStyle.Bold) };
@@ -446,6 +446,7 @@ namespace RuletaDesafiosLocos
             Result.SpinKey=chosenKey;
             Result.VoiceEnabled=voice.Checked;
             Result.VoiceRate=rate.Value;
+            Result.VoiceName=voiceSelector.SelectedItem == null ? "" : voiceSelector.SelectedItem.ToString();
             Result.SpinSound=spinSound.Text.Trim();
             Result.WinSound=winSound.Text.Trim();
             Result.SpinVolume=spinVol.Value/100.0;
